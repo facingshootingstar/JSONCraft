@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSONCraft — JSON Formatter & Viewer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="logo">{ } <b>JSON<span class="accent">Craft</span></b></span>
+        </div>
+        <div class="header-center">
+            <button class="tool-btn active" id="btn-tree" onclick="setView('tree')">🌲 Tree</button>
+            <button class="tool-btn" id="btn-raw" onclick="setView('raw')">📄 Raw</button>
+            <button class="tool-btn" id="btn-table" onclick="setView('table')">📊 Table</button>
+        </div>
+        <div class="header-right">
+            <button class="tool-btn" onclick="formatJSON()">✨ Format</button>
+            <button class="tool-btn" onclick="minifyJSON()">📦 Minify</button>
+            <button class="tool-btn" onclick="copyOutput()">📋 Copy</button>
+            <button class="tool-btn" onclick="downloadJSON()">📥 Save</button>
+            <button class="tool-btn" onclick="loadSample()">🎯 Sample</button>
+        </div>
+    </header>
+
+    <main class="layout">
+        <div class="pane input-pane">
+            <div class="pane-header">
+                <span>Input</span>
+                <span class="pane-info" id="input-info"></span>
+            </div>
+            <textarea id="json-input" class="code-editor" spellcheck="false" placeholder="Paste your JSON here..." oninput="onInputChange()"></textarea>
+        </div>
+        <div class="pane output-pane">
+            <div class="pane-header">
+                <span>Output</span>
+                <div class="search-mini">
+                    <input type="text" id="search-input" class="search-field" placeholder="Search keys..." oninput="searchJSON()">
+                </div>
+            </div>
+            <div id="json-output" class="output"></div>
+        </div>
+    </main>
+
+    <footer class="statusbar">
+        <span id="status-msg">Ready</span>
+        <span class="spacer"></span>
+        <span id="stats"></span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
